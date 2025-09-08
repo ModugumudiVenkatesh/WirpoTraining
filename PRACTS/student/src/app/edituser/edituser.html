@@ -1,0 +1,72 @@
+<div class="container">
+    <div class="card">
+        <h1>Edit User</h1>
+
+        <form [formGroup]="editForm" (ngSubmit)="updateUser()" class="form">
+
+            <!-- Name -->
+            <p>
+                <mat-form-field appearance="outline" class="field">
+                    <mat-label>Name</mat-label>
+                    <input matInput type="text" formControlName="name" />
+                    <mat-error *ngIf="editForm.get('name')?.touched && editForm.get('name')?.errors?.['required']">
+                        Name is required
+                    </mat-error>
+                    <mat-error *ngIf="editForm.get('name')?.touched && editForm.get('name')?.errors?.['minlength']">
+                        Name must be at least 3 characters
+                    </mat-error>
+                </mat-form-field>
+            </p>
+
+            <!-- Email -->
+            <p>
+                <mat-form-field appearance="outline" class="field">
+                    <mat-label>Email</mat-label>
+                    <input matInput type="email" formControlName="email" />
+                    <mat-error *ngIf="editForm.get('email')?.touched && editForm.get('email')?.errors?.['required']">
+                        Email is required
+                    </mat-error>
+                    <mat-error *ngIf="editForm.get('email')?.touched && editForm.get('email')?.errors?.['email']">
+                        Invalid email format
+                    </mat-error>
+                </mat-form-field>
+            </p>
+
+            <!-- Mobile -->
+            <p>
+                <mat-form-field appearance="outline" class="field">
+                    <mat-label>Mobile</mat-label>
+                    <input matInput type="text" formControlName="mobile" />
+                    <mat-error *ngIf="editForm.get('mobile')?.touched && editForm.get('mobile')?.errors?.['required']">
+                        Mobile number is required
+                    </mat-error>
+                    <mat-error *ngIf="editForm.get('mobile')?.touched && editForm.get('mobile')?.errors?.['pattern']">
+                        Must be a 10-digit number
+                    </mat-error>
+                </mat-form-field>
+            </p>
+
+            <!-- Address -->
+            <p>
+                <mat-form-field appearance="outline" class="field">
+                    <mat-label>Address</mat-label>
+                    <input matInput type="text" formControlName="address" />
+                    <mat-error
+                        *ngIf="editForm.get('address')?.touched && editForm.get('address')?.errors?.['required']">
+                        Address is required
+                    </mat-error>
+                </mat-form-field>
+            </p>
+
+            <div class="send">
+                <button mat-raised-button color="primary" type="submit" [disabled]="editForm.invalid">
+                    Update
+                </button>
+                <button mat-raised-button color="warn" type="button" (click)="cancelEdit()">
+                    Cancel
+                </button>
+
+            </div>
+        </form>
+    </div>
+</div>

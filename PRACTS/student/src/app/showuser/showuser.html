@@ -1,0 +1,33 @@
+<div class="container">
+  <div class="card">
+    <h1>Registered Students</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Address</th>
+          <th>Actions</th> <!-- ✅ Added column -->
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of userRecords; let i = index">
+          <td>{{ student.name }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.mobile }}</td>
+          <td>{{ student.address }}</td>
+          <td>
+            <!-- ✅ Action buttons -->
+            <button mat-raised-button color="primary" (click)="editStudent(i)">
+              Edit
+            </button>
+            <button mat-raised-button color="warn" (click)="deleteStudent(i)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

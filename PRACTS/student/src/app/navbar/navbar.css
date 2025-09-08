@@ -1,0 +1,19 @@
+.container {
+    width:100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 10px;
+    background-color: #121211;
+    
+}
+
+.container button{
+    margin-left: auto;
+    background-color: #1fb6d8;
+    color: #2813b5;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+}

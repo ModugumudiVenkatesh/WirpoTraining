@@ -1,0 +1,95 @@
+<div class="container">
+    <div class="card">
+        <h1>Registration Form</h1>
+
+        <!-- ✅ Reactive Form Binding -->
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="form">
+
+            <!-- Name -->
+            <p>
+                <mat-form-field appearance="outline" class="field">
+                    <mat-label>Name</mat-label>
+                    <input matInput type="text" formControlName="name" placeholder="Enter your Name" />
+                    <mat-error
+                        *ngIf="registerForm.get('name')?.touched && registerForm.get('name')?.errors?.['required']">
+                        Name is required
+                    </mat-error>
+                    <mat-error
+                        *ngIf="registerForm.get('name')?.touched && registerForm.get('name')?.errors?.['minlength']">
+                        Name must be at least 3 characters
+                    </mat-error>
+                </mat-form-field>
+            </p>
+
+            <!-- Email -->
+            <p>
+                <mat-form-field appearance="outline" class="field">
+                    <mat-label>Email</mat-label>
+                    <input matInput type="email" formControlName="email" placeholder="Enter your Email" />
+                    <mat-error
+                        *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['required']">
+                        Email is required
+                    </mat-error>
+                    <mat-error
+                        *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['email']">
+                        Invalid email format
+                    </mat-error>
+                </mat-form-field>
+            </p>
+
+            <!-- Mobile -->
+            <p>
+                <mat-form-field appearance="outline" class="field">
+                    <mat-label>Mobile</mat-label>
+                    <input matInput type="text" formControlName="mobile" placeholder="Enter your Mobile Number" />
+                    <mat-error
+                        *ngIf="registerForm.get('mobile')?.touched && registerForm.get('mobile')?.errors?.['required']">
+                        Mobile number is required
+                    </mat-error>
+                    <mat-error
+                        *ngIf="registerForm.get('mobile')?.touched && registerForm.get('mobile')?.errors?.['pattern']">
+                        Mobile number must be 10 digits
+                    </mat-error>
+                </mat-form-field>
+            </p>
+
+            <!-- Address -->
+            <p>
+                <mat-form-field appearance="outline" class="field">
+                    <mat-label>Address</mat-label>
+                    <input matInput type="text" formControlName="address" placeholder="Enter your Address" />
+                    <mat-error
+                        *ngIf="registerForm.get('address')?.touched && registerForm.get('address')?.errors?.['required']">
+                        Address is required
+                    </mat-error>
+                </mat-form-field>
+            </p>
+
+            <!-- Password -->
+            <p>
+                <mat-form-field appearance="outline" class="field">
+                    <mat-label>Password</mat-label>
+                    <input matInput type="password" formControlName="password" placeholder="Enter your Password" />
+                    <mat-error
+                        *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['required']">
+                        Password is required
+                    </mat-error>
+                    <mat-error
+                        *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['minlength']">
+                        Password must be at least 6 characters
+                    </mat-error>
+                </mat-form-field>
+            </p>
+
+            <!-- Buttons -->
+            <div class="send">
+                <button type="submit" mat-raised-button color="primary" [disabled]="registerForm.invalid">
+                    Register
+                </button>
+                <button type="reset" mat-raised-button color="warn" (click)="registerForm.reset()">
+                    Reset
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

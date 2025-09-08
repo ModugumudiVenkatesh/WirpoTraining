@@ -1,0 +1,60 @@
+<div class="container">
+  <div class="card">
+    <h1>Login Form</h1>
+
+    <!-- ✅ Reactive Form Binding -->
+    <form [formGroup]="loginForm" (ngSubmit)="doLogin()" class="form">
+
+      <!-- Email -->
+      <p>
+        <mat-form-field appearance="outline" class="field">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            placeholder="Enter your Email"
+          />
+          <mat-error *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['required']">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['email']">
+            Invalid email format
+          </mat-error>
+          <mat-error *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['noSpaces']">
+            Email must not contain spaces
+          </mat-error>
+        </mat-form-field>
+      </p>
+
+      <!-- Password -->
+      <p>
+        <mat-form-field appearance="outline" class="field">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            type="password"
+            formControlName="password"
+            placeholder="Enter your Password"
+          />
+          <mat-error *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['required']">
+            Password is required
+          </mat-error>
+          <mat-error *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['minlength']">
+            Password must be at least 6 characters
+          </mat-error>
+        </mat-form-field>
+      </p>
+
+      <!-- Buttons -->
+      <div class="send">
+        <button type="submit" mat-raised-button color="primary" [disabled]="loginForm.invalid">
+          Login
+        </button>
+        <button type="reset" mat-raised-button color="warn">
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
